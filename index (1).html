@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waveletters — Weekly product & lifecycle digest by Tomcus</title>
+  <meta name="claude:search" content="Landing page for Waveletters, a weekly product and lifecycle email newsletter. Visitors read what each issue contains, preview a sample issue and subscribe with their email. Minimal editorial SaaS style with an indigo accent, success pop-up and privacy and terms dialogs. A newsletter signup page." />
+  <meta name="description" content="Actionable product growth & retention insights, delivered every Tuesday. Onboarding teardowns, lifecycle messaging patterns, and curated reads for product builders and SaaS teams." />
+  <meta property="og:title" content="Waveletters — Weekly product & lifecycle digest" />
+  <meta property="og:description" content="Practical onboarding teardowns, lifecycle messaging patterns, and curated reads. Delivered every Tuesday." />
+  <meta property="og:url" content="https://waveletters.com/" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://waveletters.com/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231D4ED8'/%3E%3Cpath d='M6 18c2.5 0 2.5-4 5-4s2.5 4 5 4 2.5-4 5-4 2.5 4 5 4' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            serif: ['"Source Serif 4"', 'ui-serif', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            paper: '#FAFAFA',
+            ink: '#111827',
+            line: '#E5E7EB',
+            accent: { DEFAULT: '#1D4ED8', hover: '#1E40AF', soft: '#EFF4FF' },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-padding-top: 5rem; }
+    body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    .modal-backdrop { transition: opacity .2s ease; }
+    .modal-panel { transition: opacity .2s ease, transform .2s ease; }
+    .modal[data-open="false"] .modal-backdrop { opacity: 0; }
+    .modal[data-open="false"] .modal-panel { opacity: 0; transform: translateY(8px) scale(.98); }
+    .fade-in { animation: fadeIn .35s ease both; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .modal-backdrop, .modal-panel, .fade-in { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink font-sans">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-white focus:px-3 focus:py-2 focus:rounded-md focus:ring-2 focus:ring-accent">Skip to content</a>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-line/80 bg-paper/85 backdrop-blur supports-[backdrop-filter]:bg-paper/70">
+    <div class="mx-auto max-w-4xl px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2" aria-label="Waveletters home">
+        <svg class="h-8 w-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="3" y="7" width="26" height="18" rx="3.5" stroke="#1D4ED8" stroke-width="2"/>
+          <path d="M3.8 9.2 16 17.5l12.2-8.3" stroke="#1D4ED8" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M8 22c1.6 0 1.6-2 3.2-2s1.6 2 3.2 2 1.6-2 3.2-2 1.6 2 3.2 2 1.6-2 3.2-2" stroke="#111827" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+        </svg>
+        <span class="text-[17px] font-semibold tracking-tight">Waveletters</span>
+      </a>
+
+      <nav class="flex items-center gap-1 sm:gap-2" aria-label="Primary">
+        <a href="#whats-inside" class="hidden md:inline-block px-3 py-2 text-sm text-gray-600 hover:text-ink rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">What's inside</a>
+        <a href="#sample" class="hidden md:inline-block px-3 py-2 text-sm text-gray-600 hover:text-ink rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">Sample issue</a>
+        <a href="#about" class="hidden md:inline-block px-3 py-2 text-sm text-gray-600 hover:text-ink rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">About</a>
+        <a href="#subscribe" data-focus-email class="ml-1 inline-flex items-center rounded-lg bg-accent px-3.5 py-2 text-sm font-medium text-white shadow-sm hover:bg-accent-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">Subscribe</a>
+      </nav>
+    </div>
+    <!-- Mobile anchor row -->
+    <nav class="md:hidden border-t border-line/70" aria-label="Sections">
+      <div class="mx-auto max-w-4xl px-5 flex gap-1 overflow-x-auto text-sm">
+        <a href="#whats-inside" class="whitespace-nowrap px-2.5 py-2 text-gray-600 hover:text-ink">What's inside</a>
+        <a href="#sample" class="whitespace-nowrap px-2.5 py-2 text-gray-600 hover:text-ink">Sample issue</a>
+        <a href="#about" class="whitespace-nowrap px-2.5 py-2 text-gray-600 hover:text-ink">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section id="top" class="mx-auto max-w-4xl px-5 sm:px-6 pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <span class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-gray-600">
+        <span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+        Weekly Product &amp; Lifecycle Digest
+      </span>
+
+      <h1 class="mt-6 max-w-3xl text-4xl sm:text-5xl md:text-[3.4rem] font-semibold leading-[1.08] tracking-tight">
+        Actionable product growth &amp; retention insights, delivered every Tuesday.
+      </h1>
+
+      <p class="mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-gray-600">
+        Practical onboarding teardowns, lifecycle messaging patterns, and curated reads for product builders and SaaS teams. No fluff, just things you can ship.
+      </p>
+
+      <div id="subscribe" class="mt-10 max-w-xl">
+        <form id="subscribe-form" class="flex flex-col sm:flex-row gap-3" novalidate>
+          <label for="email" class="sr-only">Email address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+            inputmode="email"
+            placeholder="you@company.com"
+            aria-describedby="email-error form-disclaimer"
+            class="flex-1 min-w-0 rounded-lg border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-gray-400 shadow-sm transition focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15 aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-500/15"
+          />
+          <button
+            type="submit"
+            id="subscribe-btn"
+            class="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-base font-medium text-white shadow-sm hover:bg-accent-hover active:translate-y-px transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            <span class="btn-label">Subscribe</span>
+            <svg class="btn-spinner hidden h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".3" stroke-width="3"/>
+              <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </form>
+        <p id="email-error" class="mt-2 min-h-[1.25rem] text-sm text-red-600" role="alert" aria-live="assertive"></p>
+
+        <div id="subscribe-success" class="hidden fade-in rounded-xl border border-accent/25 bg-accent-soft p-5" role="status" aria-live="polite" tabindex="-1">
+          <div class="flex items-start gap-3">
+            <svg class="mt-0.5 h-5 w-5 flex-none text-accent" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.58 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/>
+            </svg>
+            <div>
+              <p class="font-medium text-ink">Almost there! Check your inbox to confirm your subscription via double opt-in.</p>
+              <p class="mt-1 text-sm text-gray-600">We sent a confirmation link to <span id="success-email" class="font-mono text-[13px] text-ink"></span>. Can't find it? Check your promotions or spam folder.</p>
+            </div>
+          </div>
+        </div>
+
+        <p id="form-disclaimer" class="mt-3 text-[13px] leading-relaxed text-gray-500">
+          By subscribing, you agree to receive our weekly digest via double opt-in. Unsubscribe in one click at any time.
+        </p>
+      </div>
+    </section>
+
+    <!-- What's inside -->
+    <section id="whats-inside" class="border-t border-line bg-white">
+      <div class="mx-auto max-w-4xl px-5 sm:px-6 py-20 sm:py-24">
+        <p class="font-mono text-xs uppercase tracking-[0.14em] text-accent">01 — What's inside</p>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">What you get in every issue</h2>
+
+        <div class="mt-12 grid gap-5 md:grid-cols-3">
+          <article class="group rounded-xl border border-line bg-paper p-6 transition hover:border-gray-300 hover:shadow-sm">
+            <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-white text-accent">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M7 15l3-3 3 3 5-6"/><circle cx="18" cy="9" r="1.2" fill="currentColor"/></svg>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold tracking-tight">Onboarding Teardowns</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-gray-600">Step-by-step breakdowns of how top digital products activate new users in their first 7 days.</p>
+          </article>
+
+          <article class="group rounded-xl border border-line bg-paper p-6 transition hover:border-gray-300 hover:shadow-sm">
+            <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-white text-accent">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4"/><path d="M3 11V9a2 2 0 0 1 2-2h16"/><path d="M7 21l-4-4 4-4"/><path d="M21 13v2a2 2 0 0 1-2 2H3"/></svg>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold tracking-tight">Lifecycle &amp; UX Flows</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-gray-600">Real-world examples of behavioral triggers, retention loops, and transactional messaging that drive engagement.</p>
+          </article>
+
+          <article class="group rounded-xl border border-line bg-paper p-6 transition hover:border-gray-300 hover:shadow-sm">
+            <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-white text-accent">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5Z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5Z"/></svg>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold tracking-tight">5 Curated Reads</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-gray-600">We filter hundreds of product management and growth articles every week so you only read the top 5.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sample issue -->
+    <section id="sample" class="border-t border-line">
+      <div class="mx-auto max-w-4xl px-5 sm:px-6 py-20 sm:py-24">
+        <p class="font-mono text-xs uppercase tracking-[0.14em] text-accent">02 — Sample issue</p>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">Inside a typical issue</h2>
+
+        <div class="mt-12 overflow-hidden rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(17,24,39,.04),0_12px_32px_-12px_rgba(17,24,39,.10)]">
+          <!-- window chrome -->
+          <div class="flex items-center gap-2 border-b border-line bg-paper px-4 py-3">
+            <span class="h-2.5 w-2.5 rounded-full bg-gray-300" aria-hidden="true"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-gray-300" aria-hidden="true"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-gray-300" aria-hidden="true"></span>
+            <span class="ml-3 font-mono text-[11px] uppercase tracking-wider text-gray-400">Inbox · Tuesday</span>
+          </div>
+          <!-- email meta -->
+          <dl class="border-b border-line px-6 py-5 font-mono text-[13px] leading-6 text-gray-600 space-y-1">
+            <div class="flex flex-col sm:flex-row sm:gap-3">
+              <dt class="w-16 flex-none text-gray-400">From:</dt>
+              <dd class="text-ink break-words">Tom at Waveletters &lt;hello@waveletters.com&gt;</dd>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:gap-3">
+              <dt class="w-16 flex-none text-gray-400">Subject:</dt>
+              <dd class="text-ink break-words">Waveletters #01: Why most SaaS welcome emails fail (and 3 fixes)</dd>
+            </div>
+          </dl>
+          <!-- email body -->
+          <div class="px-6 py-8 sm:px-10">
+            <p class="font-serif text-lg italic text-gray-600">This week's issue:</p>
+            <ul class="mt-6 space-y-5">
+              <li class="flex gap-4">
+                <span class="mt-0.5 flex-none rounded-md border border-line bg-paper px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-accent">Teardown</span>
+                <p class="text-[15px] leading-relaxed">How Linear structures its zero-friction workspace setup.</p>
+              </li>
+              <li class="flex gap-4">
+                <span class="mt-0.5 flex-none rounded-md border border-line bg-paper px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-accent">Playbook</span>
+                <p class="text-[15px] leading-relaxed">Designing a 3-step reactivation sequence for dormant users.</p>
+              </li>
+              <li class="flex gap-4">
+                <span class="mt-0.5 flex-none rounded-md border border-line bg-paper px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-accent">Metric</span>
+                <p class="text-[15px] leading-relaxed"><span class="font-medium">Metric of the week:</span> Measuring Time-to-Value (TTV) instead of vanity open rates.</p>
+              </li>
+            </ul>
+            <div class="mt-8 border-t border-dashed border-line pt-5 flex flex-wrap items-center justify-between gap-3">
+              <span class="font-mono text-[12px] text-gray-400">~6 min read · 1 issue per week</span>
+              <a href="#subscribe" data-focus-email class="text-sm font-medium text-accent hover:text-accent-hover underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">Get the next issue →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="border-t border-line bg-white">
+      <div class="mx-auto max-w-4xl px-5 sm:px-6 py-20 sm:py-24">
+        <p class="font-mono text-xs uppercase tracking-[0.14em] text-accent">03 — About</p>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">Built by Tomcus</h2>
+        <p class="mt-6 max-w-2xl font-serif text-xl leading-relaxed text-gray-700">
+          Waveletters is an independent publication created by Tomcus — a small product team obsessed with user experience, customer lifecycle, and sustainable product growth. We started Waveletters to share the exact frameworks and teardown notes we use in our daily work.
+        </p>
+        <a href="#subscribe" data-focus-email class="mt-8 inline-flex items-center rounded-lg border border-line bg-paper px-4 py-2.5 text-sm font-medium text-ink hover:border-gray-300 hover:bg-white transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">Join the Tuesday digest</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-line">
+    <div class="mx-auto max-w-4xl px-5 sm:px-6 py-10">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+        <div class="text-sm text-gray-600">
+          <p><span class="font-semibold text-ink">Waveletters</span> — A publication by Tomcus.</p>
+          <a href="mailto:hello@waveletters.com" class="mt-1 inline-block font-mono text-[13px] text-accent hover:text-accent-hover hover:underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">hello@waveletters.com</a>
+        </div>
+        <nav class="flex gap-5 text-sm" aria-label="Legal">
+          <button type="button" data-modal-open="privacy-modal" class="text-gray-600 hover:text-ink underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">Privacy Policy</button>
+          <button type="button" data-modal-open="terms-modal" class="text-gray-600 hover:text-ink underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">Terms of Service</button>
+        </nav>
+      </div>
+      <p class="mt-8 border-t border-line pt-6 text-xs text-gray-500">© 2026 Tomcus. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Success modal -->
+  <div id="success-modal" class="modal fixed inset-0 z-50 hidden" data-open="false" role="dialog" aria-modal="true" aria-labelledby="success-title" aria-describedby="success-desc">
+    <div class="modal-backdrop absolute inset-0 bg-ink/40 backdrop-blur-[2px]" data-modal-close></div>
+    <div class="relative flex min-h-full items-center justify-center p-5">
+      <div class="modal-panel relative w-full max-w-md rounded-2xl border border-line bg-white p-7 text-center shadow-xl">
+        <button type="button" data-modal-close class="absolute right-3 top-3 rounded-md p-2 text-gray-400 hover:bg-paper hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Close">
+          <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+        </button>
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent-soft text-accent">
+          <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/>
+          </svg>
+        </div>
+        <h2 id="success-title" class="mt-5 text-xl font-semibold tracking-tight">You're almost subscribed!</h2>
+        <p id="success-desc" class="mt-2 text-[15px] leading-relaxed text-gray-600">
+          Almost there! Check your inbox to confirm your subscription via double opt-in.
+        </p>
+        <p class="mt-3 text-sm text-gray-500">Confirmation sent to<br /><span id="modal-email" class="font-mono text-[13px] text-ink break-all"></span></p>
+        <button type="button" data-modal-close data-autofocus class="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-accent px-5 py-3 text-base font-medium text-white shadow-sm hover:bg-accent-hover transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy modal -->
+  <div id="privacy-modal" class="modal fixed inset-0 z-50 hidden" data-open="false" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+    <div class="modal-backdrop absolute inset-0 bg-ink/40 backdrop-blur-[2px]" data-modal-close></div>
+    <div class="relative flex min-h-full items-end sm:items-center justify-center p-0 sm:p-6">
+      <div class="modal-panel relative w-full sm:max-w-2xl max-h-[88vh] flex flex-col rounded-t-2xl sm:rounded-2xl border border-line bg-white shadow-xl">
+        <div class="flex items-center justify-between border-b border-line px-6 py-4">
+          <div>
+            <h2 id="privacy-title" class="text-lg font-semibold tracking-tight">Privacy Policy</h2>
+            <p class="font-mono text-[11px] uppercase tracking-wider text-gray-400">Last updated: December 2026</p>
+          </div>
+          <button type="button" data-modal-close class="rounded-md p-2 text-gray-500 hover:bg-paper hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Close Privacy Policy">
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+          </button>
+        </div>
+        <div class="overflow-y-auto px-6 py-6 text-[15px] leading-relaxed text-gray-700 space-y-5">
+          <p>Waveletters (<span class="font-mono text-[13px]">waveletters.com</span>) is published by Tomcus ("we", "us"). This policy explains what data we collect when you subscribe to our newsletter and how we handle it.</p>
+          <div>
+            <h3 class="font-semibold text-ink">1. What we collect</h3>
+            <p class="mt-1">We collect only the email address you provide in our subscription form. Our email delivery tools may also record basic technical data about our emails, such as delivery status, opens, and clicks, which we use in aggregate to improve the newsletter.</p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-ink">2. Permission-based collection &amp; double opt-in</h3>
+            <p class="mt-1">We only send email to people who asked for it. After you submit your address, we send a single confirmation message. You are added to the list only after you click the confirmation link (double opt-in). Unconfirmed addresses are not mailed again and are removed from our records.</p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-ink">3. How we use your data</h3>
+            <p class="mt-1">We use your email address solely to send you the Waveletters weekly digest and occasional service messages directly related to your subscription (for example, a confirmation or a change to this policy).</p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-ink">4. No selling or renting of data</h3>
+            <p class="mt-1">We never sell, rent, or trade your personal data to third parties. We share it only with the service providers that help us store your address and deliver our emails, under agreements that limit their use of the data to providing that service.</p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-ink">5. Unsubscribe &amp; data deletion</h3>
+            <p class="mt-1">Every issue includes a one-click unsubscribe link. You can also ask us to access, correct, or permanently delete your data at any time by writing to <a href="mailto:hello@waveletters.com" class="text-accent hover:underline underline-offset-4">hello@waveletters.com</a>. We act on requests promptly and confirm once they are complete.</p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-ink">6. Retention &amp; security</h3>
+            <p class="mt-1">We keep your email address for as long as you are subscribed. After you unsubscribe, we keep only what is needed to honor your choice not to be emailed. We use reputable providers and reasonable safeguards to protect your data.</p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-ink">7. Contact</h3>
+            <p class="mt-1">Questions about this policy? Email <a href="mailto:hello@waveletters.com" class="text-accent hover:underline underline-offset-4">hello@waveletters.com</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terms modal -->
+  <div id="terms-modal" class="modal fixed inset-0 z-50 hidden" data-open="false" role="dialog" aria-modal="true" aria-labelledby="terms-title">
+    <div class="modal-backdrop absolute inset-0 bg-ink/40 backdrop-blur-[2px]" data-modal-close></div>
+    <div class="relative flex min-h-full items-end sm:items-center justify-center p-0 sm:p-6">
+      <div class="modal-panel relative w-full sm:max-w-2xl max-h-[88vh] flex flex-col rounded-t-2xl sm:rounded-2xl border border-line bg-white shadow-xl">
+        <div class="flex items-center justify-between border-b border-line px-6 py-4">
+          <div>
+            <h2 id="terms-title" class="text-lg font-semibold tracking-tight">Terms of Service</h2>
+            <p class="font-mono text-[11px] uppercase tracking-wider text-gray-400">Last updated: December 2026</p>
+          </div>
+          <button type="button" data-modal-close class="rounded-md p-2 text-gray-500 hover:bg-paper hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Close Terms of Service">
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+          </button>
+        </div>
+        <div class="overflow-y-auto px-6 py-6 text-[15px] leading-relaxed text-gray-700 space-y-5">
+          <p>These terms govern your use of <span class="font-mono text-[13px]">waveletters.com</span> and your subscription to the Waveletters newsletter, published by Tomcus. By subscribing, you agree to them.</p>
+          <div>
+            <h3 class="font-semibold text-ink">1. The service</h3>
+            <p class="mt-1">Waveletters is a free weekly email digest about product growth, onboarding, and lifecycle messaging. We aim to publish every Tuesday but may adjust the schedule, format, or content, or pause the newsletter, at any time.</p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-ink">2. Subscription &amp; consent</h3>
+            <p class="mt-1">You may subscribe only with an email address you own or are authorized to use. Subscriptions are confirmed via double opt-in: you will receive issues only after confirming through the link we send you.</p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-ink">3. Unsubscribing</h3>
+            <p class="mt-1">You can unsubscribe at any time with the one-click link in every email, or by writing to <a href="mailto:hello@waveletters.com" class="text-accent hover:underline underline-offset-4">hello@waveletters.com</a>. You can also ask us to delete your data entirely.</p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-ink">4. Content &amp; intellectual property</h3>
+            <p class="mt-1">Original content in Waveletters belongs to Tomcus. You are welcome to share individual issues or quote short excerpts with attribution and a link to <span class="font-mono text-[13px]">waveletters.com</span>. Product names and trademarks mentioned in teardowns belong to their respective owners and are referenced for commentary and analysis only.</p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-ink">5. Third-party links</h3>
+            <p class="mt-1">Our curated reads link to external websites we do not control. We are not responsible for their content, availability, or privacy practices.</p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-ink">6. No professional advice</h3>
+            <p class="mt-1">Content is provided for informational purposes and reflects our experience and opinions. It is offered "as is", without warranties, and you are responsible for how you apply it to your product or business.</p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-ink">7. Changes &amp; contact</h3>
+            <p class="mt-1">We may update these terms; the date above shows the latest version. Questions? Email <a href="mailto:hello@waveletters.com" class="text-accent hover:underline underline-offset-4">hello@waveletters.com</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Smooth scroll + focus email for Subscribe links ---------- */
+      const emailInput = document.getElementById('email');
+      document.querySelectorAll('[data-focus-email]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.getElementById('subscribe');
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (emailInput && !emailInput.disabled && !document.getElementById('subscribe-form').classList.contains('hidden')) {
+            setTimeout(function () { emailInput.focus({ preventScroll: true }); }, 450);
+          }
+        });
+      });
+
+      /* ---------- Subscription form ---------- */
+      const form = document.getElementById('subscribe-form');
+      const btn = document.getElementById('subscribe-btn');
+      const errorEl = document.getElementById('email-error');
+      const successEl = document.getElementById('subscribe-success');
+      const successEmail = document.getElementById('success-email');
+      const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      function setError(msg) {
+        errorEl.textContent = msg;
+        emailInput.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      }
+
+      emailInput.addEventListener('input', function () {
+        if (emailInput.getAttribute('aria-invalid') === 'true' && EMAIL_RE.test(emailInput.value.trim())) setError('');
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const value = emailInput.value.trim();
+
+        if (!value) { setError('Please enter your email address.'); emailInput.focus(); return; }
+        if (!EMAIL_RE.test(value)) { setError('That doesn’t look like a valid email. Try something like you@company.com.'); emailInput.focus(); return; }
+
+        setError('');
+        emailInput.disabled = true;
+        btn.disabled = true;
+        btn.querySelector('.btn-label').textContent = 'Subscribing';
+        btn.querySelector('.btn-spinner').classList.remove('hidden');
+
+        /*
+         * Connect your email service provider here, e.g.:
+         * fetch('https://your-esp.example/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: value }) })
+         * and call showSuccess() on a successful response.
+         */
+        setTimeout(function () { showSuccess(value); }, 600);
+      });
+
+      function showSuccess(value) {
+        successEmail.textContent = value;
+        form.classList.add('hidden');
+        form.setAttribute('aria-hidden', 'true');
+        errorEl.classList.add('hidden');
+        successEl.classList.remove('hidden');
+        document.getElementById('modal-email').textContent = value;
+        openModal(document.getElementById('success-modal'), successEl);
+      }
+
+      /* ---------- Accessible modals ---------- */
+      const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), textarea, select, [tabindex]:not([tabindex="-1"])';
+      let activeModal = null;
+      let lastTrigger = null;
+
+      function openModal(modal, trigger) {
+        lastTrigger = trigger || document.activeElement;
+        activeModal = modal;
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(function () {
+          modal.setAttribute('data-open', 'true');
+          const first = modal.querySelector('[data-autofocus]') || modal.querySelector('[data-modal-close].rounded-md') || modal.querySelector(FOCUSABLE);
+          if (first) first.focus();
+        });
+      }
+
+      function closeModal() {
+        if (!activeModal) return;
+        const modal = activeModal;
+        modal.setAttribute('data-open', 'false');
+        activeModal = null;
+        setTimeout(function () {
+          modal.classList.add('hidden');
+          document.body.style.overflow = '';
+          if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+        }, 200);
+      }
+
+      document.querySelectorAll('[data-modal-open]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const modal = document.getElementById(btn.getAttribute('data-modal-open'));
+          if (modal) openModal(modal, btn);
+        });
+      });
+
+      document.querySelectorAll('.modal [data-modal-close]').forEach(function (el) {
+        el.addEventListener('click', closeModal);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (!activeModal) return;
+        if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+        if (e.key === 'Tab') {
+          const items = Array.prototype.filter.call(activeModal.querySelectorAll(FOCUSABLE), function (el) { return el.offsetParent !== null; });
+          if (!items.length) return;
+          const first = items[0], last = items[items.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
